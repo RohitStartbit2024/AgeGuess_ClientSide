@@ -6,7 +6,6 @@
 <div class="container mt-5">
     <h1 class="mb-4 text-primary">Employee Management</h1>
 
-    <!-- Employee Form -->
     <EditForm Model="@newEmployee" OnValidSubmit="@AddEmployee">
         <DataAnnotationsValidator />
         <ValidationSummary class="text-danger" />
@@ -33,7 +32,6 @@
         <button type="submit" class="btn btn-success">Add</button>
     </EditForm>
 
-    <!-- Employee List -->
     @if (employees.Any())
     {
         <div class="mt-5">
@@ -75,7 +73,6 @@
 
     private void AddEmployee()
     {
-        // Avoid duplicate EmpId
         if (!employees.Any(e => e.EmpId == newEmployee.EmpId))
         {
             employees.Add(new Employee
@@ -86,7 +83,6 @@
                 Role = newEmployee.Role
             });
 
-            // Reset form
             newEmployee = new Employee();
         }
     }
