@@ -1,0 +1,8 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs
+/AgeGuess_ClientSide/bin/Debug/net8.0
+/AgeGuess_ClientSide/obj
+/AgeGuess_ClientSide/Properties

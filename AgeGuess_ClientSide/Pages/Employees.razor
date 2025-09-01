@@ -1,0 +1,113 @@
+﻿@page "/"
+@using System.ComponentModel.DataAnnotations
+
+<PageTitle>Employees</PageTitle>
+
+<div class="container mt-5">
+    <h1 class="mb-4 text-primary">Employee Management</h1>
+
+    <!-- Employee Form -->
+    <EditForm Model="@newEmployee" OnValidSubmit="@AddEmployee">
+        <DataAnnotationsValidator />
+        <ValidationSummary class="text-danger" />
+
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <label class="form-label">Emp Id</label>
+                <InputNumber @bind-Value="newEmployee.EmpId" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">First Name</label>
+                <InputText @bind-Value="newEmployee.FirstName" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Last Name</label>
+                <InputText @bind-Value="newEmployee.LastName" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Role</label>
+                <InputText @bind-Value="newEmployee.Role" class="form-control" />
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success">Add</button>
+    </EditForm>
+
+    <!-- Employee List -->
+    @if (employees.Any())
+    {
+        <div class="mt-5">
+            <h3>Employee List</h3>
+            <table class="table table-striped table-hover mt-3">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Emp Id</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Role</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var emp in employees)
+                    {
+                        <tr>
+                            <td>@emp.EmpId</td>
+                            <td>@emp.FirstName</td>
+                            <td>@emp.LastName</td>
+                            <td>@emp.Role</td>
+                            <td>
+                                <button class="btn btn-danger btn-sm" @onclick="() => DeleteEmployee(emp)">
+                                    Delete
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@code {
+    private List<Employee> employees = new();
+    private Employee newEmployee = new();
+
+    private void AddEmployee()
+    {
+        // Avoid duplicate EmpId
+        if (!employees.Any(e => e.EmpId == newEmployee.EmpId))
+        {
+            employees.Add(new Employee
+            {
+                EmpId = newEmployee.EmpId,
+                FirstName = newEmployee.FirstName,
+                LastName = newEmployee.LastName,
+                Role = newEmployee.Role
+            });
+
+            // Reset form
+            newEmployee = new Employee();
+        }
+    }
+
+    private void DeleteEmployee(Employee emp)
+    {
+        employees.Remove(emp);
+    }
+
+    public class Employee
+    {
+        [Required]
+        public int EmpId { get; set; }
+
+        [Required]
+        public string FirstName { get; set; } = string.Empty;
+
+        [Required]
+        public string LastName { get; set; } = string.Empty;
+
+        [Required]
+        public string Role { get; set; } = string.Empty;
+    }
+}
